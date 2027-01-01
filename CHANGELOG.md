@@ -9,6 +9,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+- Code blocks in assistant messages were invisible, both while streaming and afterwards.
+- Syntax highlighting never loaded because the app's Content Security Policy blocked Shiki's WebAssembly engine.
+- Code fences labelled `c++`, `c#`, `objective-c` or followed by a title were split incorrectly.
+
 ---
 
 ## [1.4.3] - 2026-10-19
