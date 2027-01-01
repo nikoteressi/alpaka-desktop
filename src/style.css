@@ -599,6 +599,19 @@ body {
   white-space: nowrap;
 }
 
+/* Code blocks rendered by markdown-it (streaming, ~~~ and indented fences) */
+.rendered-markdown pre {
+  margin: 0.9em 0;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
 /* Blockquote */
 .rendered-markdown blockquote {
   border-left: 3px solid var(--accent);

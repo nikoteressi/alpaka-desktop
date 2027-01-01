@@ -1,8 +1,10 @@
 import type { MessagePart } from "../types/chat";
 
+// Opening fence: optional language (c++, objective-c, ...) and optional title after it.
+const OPEN_FENCE = String.raw`\`\`\`(?:([\w+#.-]+)(?:[ \t][^\n\`]*)?)?[ \t]*\r?\n`;
 // Matches fully-closed blocks (strict — code fence requires closing ```)
-const STRICT_PATTERN = String.raw`\`\`\`(\w+)?\n(.*?)\`\`\``;
-const TAIL_PATTERN = String.raw`\`\`\`(\w+)?\n(.*?)(?:\`\`\`|$)`;
+const STRICT_PATTERN = OPEN_FENCE + String.raw`(.*?)\`\`\``;
+const TAIL_PATTERN = OPEN_FENCE + String.raw`(.*?)(?:\`\`\`|$)`;
 
 function parseCode(match: RegExpExecArray): MessagePart {
   return {

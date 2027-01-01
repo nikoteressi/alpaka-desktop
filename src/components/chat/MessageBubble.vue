@@ -400,10 +400,6 @@ function thinkTimeForGroup(group: { parts: MessagePart[] }): number | null {
   }
 }
 
-.rendered-markdown-container :deep(pre) {
-  display: none !important;
-}
-
 /* Citation Pills */
 .rendered-markdown-container :deep(.citation-pill) {
   display: inline-flex;

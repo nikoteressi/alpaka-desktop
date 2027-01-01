@@ -2,6 +2,7 @@ import MarkdownIt from "markdown-it";
 import footnote from "markdown-it-footnote";
 import mk from "@traptitech/markdown-it-katex";
 import { createHighlighter, type Highlighter } from "shiki";
+import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import DOMPurify from "dompurify";
 
 let highlighter: Highlighter | null = null;
@@ -12,6 +13,8 @@ export async function initMarkdown() {
 
   initPromise = (async () => {
     highlighter = await createHighlighter({
+      // The default engine is WebAssembly, which the app's CSP blocks.
+      engine: createJavaScriptRegexEngine(),
       themes: ["github-dark", "github-light"],
       langs: [
         "javascript",

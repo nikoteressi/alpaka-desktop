@@ -93,3 +93,23 @@ describe("parseBlockMatch", () => {
     expect(result).toBeNull();
   });
 });
+
+describe("code fence labels", () => {
+  const renderMarkdown = (s: string) => s;
+
+  it.each(["c++", "c#", "objective-c"])("parses a %s fence", (lang) => {
+    const parts = parseMessageParts(`\`\`\`${lang}\ncode\n\`\`\`\nafter`, {
+      renderMarkdown,
+    });
+    expect(parts.map((p) => p.type)).toEqual(["code", "markdown"]);
+    expect(parts[0].language).toBe(lang);
+  });
+
+  it("ignores a title after the language and accepts CRLF", () => {
+    const parts = parseMessageParts("```python main.py\r\nx = 1\r\n```", {
+      renderMarkdown,
+    });
+    expect(parts).toHaveLength(1);
+    expect(parts[0].language).toBe("python");
+  });
+});
